@@ -1,0 +1,218 @@
+html, body { margin: 0; height: 100%; background: #0a0c0a; }
+body { display: flex; align-items: center; justify-content: center; }
+
+.vs-stage {
+  position: relative;
+  width: 100%;
+  width: min(100vw, 900px);
+  height: min(100vh, 640px);
+  background: #0a0c0a;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.vs-canvas {
+  display: block;
+  touch-action: none;
+}
+
+.vs-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vs-ui > * {
+  pointer-events: auto;
+}
+
+.vs-fab {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 20;
+  background: rgba(10, 14, 10, 0.9);
+  color: #7dff6b;
+  border: 1px solid #2fae2f;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 8px 12px;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.vs-menu {
+  position: absolute;
+  top: 48px;
+  right: 10px;
+  width: min(280px, 86%);
+  max-height: calc(100% - 60px);
+  display: flex;
+  flex-direction: column;
+  background: rgba(8, 11, 8, 0.94);
+  border: 1px solid #2fae2f;
+  border-radius: 8px;
+  box-shadow: 0 0 24px rgba(47, 174, 47, 0.25);
+  color: #c8ffc8;
+  font-family: monospace;
+  z-index: 15;
+  overflow: hidden;
+}
+
+.vs-menu.vs-hidden {
+  display: none;
+}
+
+.vs-menu-header {
+  padding: 10px 12px;
+  background: linear-gradient(180deg, rgba(47, 174, 47, 0.25), rgba(47, 174, 47, 0.08));
+  border-bottom: 1px solid #2fae2f;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.vs-menu-header .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7dff6b;
+  margin-right: 8px;
+  box-shadow: 0 0 6px #7dff6b;
+}
+
+.vs-menu-header .ver {
+  float: right;
+  color: #5f9f5f;
+  font-weight: normal;
+  font-size: 11px;
+}
+
+.vs-menu-body {
+  overflow-y: auto;
+  padding: 6px 10px 12px;
+}
+
+.vs-sec {
+  margin-top: 8px;
+  border: 1px solid rgba(47, 174, 47, 0.35);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.vs-sec-title {
+  padding: 7px 10px;
+  background: rgba(47, 174, 47, 0.12);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #7dff6b;
+  cursor: pointer;
+  user-select: none;
+}
+
+.vs-sec-title::after {
+  content: '[-]';
+  float: right;
+}
+
+.vs-sec.collapsed .vs-sec-title::after {
+  content: '[+]';
+}
+
+.vs-sec.collapsed .vs-sec-content {
+  display: none;
+}
+
+.vs-sec-content {
+  padding: 6px 10px;
+}
+
+.vs-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 13px;
+  cursor: pointer;
+  gap: 8px;
+}
+
+.vs-row input[type='checkbox'] {
+  appearance: none;
+  width: 34px;
+  height: 18px;
+  border-radius: 10px;
+  background: #1c261c;
+  border: 1px solid #2fae2f;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.vs-row input[type='checkbox']::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #5f9f5f;
+  transition: left 0.15s, background 0.15s;
+}
+
+.vs-row input[type='checkbox']:checked {
+  background: #2fae2f;
+}
+
+.vs-row input[type='checkbox']:checked::after {
+  left: 18px;
+  background: #eaffea;
+}
+
+.vs-slider {
+  flex-direction: column;
+  align-items: stretch;
+  cursor: default;
+}
+
+.vs-slider-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.vs-value {
+  color: #7dff6b;
+}
+
+.vs-slider input[type='range'] {
+  width: 100%;
+  accent-color: #4fd24f;
+  margin: 6px 0 2px;
+}
+
+.vs-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  background: rgba(47, 174, 47, 0.15);
+  color: #c8ffc8;
+  border: 1px solid #2fae2f;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.vs-btn:active {
+  background: rgba(47, 174, 47, 0.35);
+}
